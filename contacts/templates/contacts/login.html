@@ -1,0 +1,39 @@
+{% extends 'contacts/base.html' %}
+
+{% block content %}
+<style>
+    input[type="text"], input[type="password"] {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        margin-bottom: 1rem;
+    }
+    label { font-weight: 500; font-size: 0.875rem; color: #374151; margin-bottom: 0.25rem; }
+</style>
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-4">
+        <div class="modern-card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <i class="bi bi-shield-lock-fill text-primary" style="font-size: 2.5rem;"></i>
+                <h3 class="fw-bold mt-2" style="letter-spacing: -0.5px;">Welcome Back</h3>
+                <p class="text-muted small">Log in to view your contacts.</p>
+            </div>
+            
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+                
+                {{ form.as_p }}
+                
+                <button type="submit" class="btn btn-brand w-100 py-2 mt-2 mb-3 shadow-sm">Log In</button>
+                
+                <div class="text-center">
+                    <span class="text-muted small">Don't have an account? </span>
+                    <a href="{% url 'register' %}" class="text-decoration-none fw-semibold">Sign up</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
